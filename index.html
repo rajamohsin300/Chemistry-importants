@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Master – Important Topics Guide</title>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5; /* Indigo */
+            --primary-dark: #4338ca;
+            --secondary: #0ea5e9; /* Sky Blue */
+            --accent: #f43f5e; /* Rose for Important */
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.85);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- LOADER --- */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out, visibility 0.5s;
+        }
+
+        .flask-container {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: wobble 2s infinite ease-in-out;
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-bar {
+            width: 250px;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 3s linear;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        /* --- MAIN CONTENT (Hidden initially) --- */
+        #main-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        #main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Mobile Menu Button */
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            background: var(--gradient);
+            padding: 6rem 5% 4rem;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* --- SECTIONS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title .bar {
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- CARDS GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .card-title i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        .toggle-icon {
+            color: #94a3b8;
+            transition: transform 0.3s;
+        }
+
+        .card.active .toggle-icon {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #fdfdfd;
+        }
+
+        .card-body ul {
+            list-style: none;
+            padding: 1.5rem;
+        }
+
+        .card-body li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+            color: #475569;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .card-body li:last-child {
+            border-bottom: none;
+        }
+
+        .card-body li::before {
+            content: '\f058'; /* FontAwesome check-circle */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--secondary);
+            margin-right: 10px;
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+
+        .highlight-red {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-left: auto;
+            background: rgba(244, 63, 94, 0.1);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        /* --- PAST PAPERS SECTION --- */
+        .past-paper-section {
+            background: #fff;
+            margin-top: 4rem;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent);
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .question-card:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        .question-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .question-card p {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            font-size: 0.9rem;
+        }
+
+        /* --- BACK TO TOP --- */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 900;
+        }
+
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Simplified mobile menu for this example */
+            .menu-btn { display: block; }
+            .grid { grid-template-columns: 1fr; }
+            .card-header { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="flask-container">
+            <i class="fa-solid fa-flask"></i>
+        </div>
+        <div class="loading-text">Loading Important Chemistry Topics...</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content">
+        
+        <!-- NAVBAR -->
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-atom"></i> Chemistry Master
+            </div>
+            <div class="nav-links">
+                <a href="#"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#chapters"><i class="fa-solid fa-book-open"></i> Chapters</a>
+                <a href="#past-papers"><i class="fa-solid fa-clipboard-question"></i> Past Papers</a>
+                <a href="#footer"><i class="fa-solid fa-circle-info"></i> About</a>
+            </div>
+            <div class="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <header>
+            <div class="hero-content">
+                <h1>Complete Chemistry Important Topics for Exams</h1>
+                <p>High-Yield Concepts, Past Paper Trends, and Master Guides for A+ Grades</p>
+            </div>
+        </header>
+
+        <!-- CHAPTERS GRID -->
+        <section class="container" id="chapters">
+            <div class="section-title">
+                <h2>Course Modules</h2>
+                <div class="bar"></div>
+            </div>
+
+            <div class="grid">
+
+                <!-- 1. Nature of Science -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-microscope"></i> Nature of Science</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Branches of Chemistry</li>
+                            <li>Classification of Matter (Elements, Compounds, Mixtures)</li>
+                            <li>Physical vs Chemical Changes <span class="highlight-red">Basic</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 2. Atomic Structure -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-bullseye"></i> Atomic Structure</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Rutherford vs Bohr Model (Comparison Table) <span class="highlight-red">V. Imp</span></li>
+                            <li>Isotopes and Isobars</li>
+                            <li>Electronic Configuration (s,p,d,f)</li>
+                            <li>Quantum Numbers <span class="highlight-red">New Trend</span></li>
+                            <li>Mass Spectrometry Basics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3. Periodic Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-table-cells"></i> Periodic Table</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Ionization Energy Trends (Across/Down) <span class="highlight-red">Exam Fav</span></li>
+                            <li>Atomic Radius Trend</li>
+                            <li>Electronegativity</li>
+                            <li>Metallic & Non-metallic Character</li>
+                            <li>Shielding Effect</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. Chemical Bonding -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-link"></i> Chemical Bonding</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Ionic, Covalent & Metallic Bonds</li>
+                            <li>Intermolecular Forces (Hydrogen Bonding)</li>
+                            <li>VSEPR Theory <span class="highlight-red">Must Know</span></li>
+                            <li>Hybridization (sp, sp2, sp3)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5. Stoichiometry -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-calculator"></i> Stoichiometry</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Mole Concept & Avogadro’s Number</li>
+                            <li>Empirical & Molecular Formula</li>
+                            <li>Limiting Reagent <span class="highlight-red">Calculation</span></li>
+                            <li>Percentage Yield</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6. Electrochemistry -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-battery-full"></i> Electrochemistry</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Redox Reactions & Oxidation Number</li>
+                            <li>Electrolysis (Molten vs Aqueous)</li>
+                            <li>Electrochemical Cell (Galvanic)</li>
+                            <li>Standard Electrode Potential</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 7. Energetics -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-fire"></i> Energetics</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Exothermic vs Endothermic (Graphs)</li>
+                            <li>Enthalpy Change (ΔH)</li>
+                            <li>Hess’s Law <span class="highlight-red">Numerical</span></li>
+                            <li>Bond Energy Calculations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 8. Equilibrium -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-scale-balanced"></i> Chemical Equilibrium</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Reversible Reactions</li>
+                            <li>Le Chatelier’s Principle <span class="highlight-red">High Yield</span></li>
+                            <li>Equilibrium Constant (Kc) Expression</li>
+                            <li>Factors Affecting Equilibrium</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 9. Acids, Bases & Salts -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-flask-vial"></i> Acids, Bases & Salts</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>pH Scale Calculations</li>
+                            <li>Strong vs Weak Acids</li>
+                            <li>Neutralization Reactions</li>
+                            <li>Buffer Solutions <span class="highlight-red">Past Paper</span></li>
+                            <li>Titration Basics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 10. Env Chemistry (Air) -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-cloud-sun"></i> Env. Chemistry (Air)</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Greenhouse Effect & Global Warming</li>
+                            <li>Ozone Depletion (CFCs)</li>
+                            <li>Acid Rain (Causes/Effects)</li>
+                            <li>Primary vs Secondary Pollutants</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 11. Env Chemistry (Water) -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-water"></i> Env. Chemistry (Water)</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Water Pollutants (Industrial/Agri)</li>
+                            <li>Hardness of Water (Temporary/Permanent)</li>
+                            <li>Water Treatment Methods</li>
+                            <li>BOD (Biochemical Oxygen Demand)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 12. Organic Chemistry -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-dna"></i> Organic Chemistry</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Functional Groups (Table)</li>
+                            <li>Homologous Series</li>
+                            <li>Structural Isomerism</li>
+                            <li>IUPAC Naming Basics <span class="highlight-red">Fundamental</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 13. Hydrocarbons -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-oil-well"></i> Hydrocarbons</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Alkanes, Alkenes, Alkynes (General Formula)</li>
+                            <li>Reactions (Combustion, Substitution, Addition)</li>
+                            <li>Petroleum & Fractional Distillation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 14. Biochemistry -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-seedling"></i> Biochemistry</div>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Carbohydrates (Mono, Di, Polysaccharides)</li>
+                            <li>Proteins (Amino Acids)</li>
+                            <li>Lipids (Fats & Oils)</li>
+                            <li>Enzymes <span class="highlight-red">Function</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div> <!-- End Grid -->
+        </section>
+
+        <!-- MOST REPEATED QUESTIONS -->
+        <section class="container" id="past-papers">
+            <div class="past-paper-section">
+                <div class="section-title" style="margin-bottom: 1.5rem; text-align: left;">
+                    <h2><i class="fa-solid fa-star" style="color:var(--accent)"></i> Most Repeated Past Paper Questions</h2>
+                    <p style="color: #64748b; margin-top: 5px;">Focus on these concepts to maximize your score.</p>
+                </div>
+                
+                <div class="question-grid">
+                    <div class="question-card">
+                        <h4>Atomic Models</h4>
+                        <p>Compare Rutherford & Bohr models pointing out defects in Rutherford's model.</p>
+                    </div>
+                    <div class="question-card">
+                        <h4>Periodicity</h4>
+                        <p>Define Ionization Energy. Explain its trend across a period and down a group.</p>
+                    </div>
+                    <div class="question-card">
+                        <h4>Equilibrium</h4>
+                        <p>State Le Chatelier’s Principle. Explain effect of Temperature & Pressure on NH3 synthesis.</p>
+                    </div>
+                    <div class="question-card">
+                        <h4>Electrochemistry</h4>
+                        <p>Write a Redox reaction. Identify the Oxidizing and Reducing agents.</p>
+                    </div>
+                    <div class="question-card">
+                        <h4>Acids & Bases</h4>
+                        <p>Define pH. Calculate the pH of a 0.01M HCl solution.</p>
+                    </div>
+                    <div class="question-card">
+                        <h4>Organic Analysis</h4>
+                        <p>Identify the Functional Group in a given structural formula (e.g., -COOH, -OH).</p>
+                    </div>
+                    <div class="question-card">
+                        <h4>Stoichiometry</h4>
+                        <p>Calculate the Empirical Formula from given percentage composition data.</p>
+                    </div>
+                    <div class="question-card">
+                        <h4>Reactions</h4>
+                        <p>Balance complex chemical equations using the inspection method.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Chemistry Master</h3>
+                    <p>Your ultimate guide to acing chemistry exams with smart preparation strategies.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#chapters">Chapters</a>
+                    <a href="#past-papers">Important Questions</a>
+                    <a href="#">Syllabus</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <a href="#">support@chemistrymaster.com</a>
+                    <a href="#">(555) 123-4567</a>
+                    <a href="#">New York, NY</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Chemistry Master Education. All rights reserved.
+            </div>
+        </footer>
+
+        <!-- BACK TO TOP BUTTON -->
+        <button id="back-to-top" title="Go to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+
+    </div>
+
+    <script>
+        // --- LOADER LOGIC ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const loader = document.getElementById('loader');
+            const mainContent = document.getElementById('main-content');
+            const progressFill = document.getElementById('progress-fill');
+
+            // Trigger progress bar animation
+            setTimeout(() => {
+                progressFill.style.width = "100%";
+            }, 100);
+
+            setTimeout(() => {
+                // Fade out loader
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+                
+                // Show main content
+                mainContent.classList.add('visible');
+            }, 3000); // Exactly 3 seconds
+        });
+
+        // --- ACCORDION LOGIC ---
+        const cards = document.querySelectorAll('.card');
+
+        cards.forEach(card => {
+            const header = card.querySelector('.card-header');
+            header.addEventListener('click', () => {
+                // Toggle current card
+                card.classList.toggle('active');
+                
+                const body = card.querySelector('.card-body');
+                if (card.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + "px";
+                } else {
+                    body.style.maxHeight = "0";
+                }
+
+                // Optional: Close others when one opens (Accordion style)
+                // Remove this block if you want multiple cards open at once
+                /*
+                cards.forEach(otherCard => {
+                    if (otherCard !== card && otherCard.classList.contains('active')) {
+                        otherCard.classList.remove('active');
+                        otherCard.querySelector('.card-body').style.maxHeight = "0";
+                    }
+                });
+                */
+            });
+        });
+
+        // --- BACK TO TOP BUTTON ---
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+    </script>
+</body>
+</html>
